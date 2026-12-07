@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f14">
-  <meta name="description" content="Secure Client Additions — eine Fabric-Mod für Minecraft 26.3, die den NoRisk Client prüft und schützt.">
+  <meta name="description" content="Secure Client Additions ist eine Fabric-Mod für Minecraft 26.3, die den NoRisk Client prüft und schützt.">
   <title>Secure Client Additions — geprüfter NoRisk Client</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +22,7 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Eine Schutz- und Kontrollschicht</p>
-          <h1>Ein Client.<br><span>Geprüft bis ins Detail.</span></h1>
+          <h1>Dein Client.<br><span>Unter Kontrolle.</span></h1>
           <p class="lead">Secure Client Additions erweitert den NoRisk Client und prüft, was auf deinem Rechner installiert ist.</p>
           <ul class="badges" aria-label="Voraussetzungen und Lizenz">
             <li>Minecraft 26.3</li>
@@ -32,19 +32,26 @@
           </ul>
         </div>
 
-        <aside class="integrity-teaser" aria-label="Zentrale Sicherheitszusage">
-          <div class="teaser-topline">
-            <span>INTEGRITÄT</span>
-            <span class="teaser-chip">SHA-256</span>
+        <aside class="hero-visual" aria-label="Darstellung der geprüften Client-Bereiche">
+          <div class="visual-topline">
+            <span>CLIENT LAYER</span>
+            <span class="visual-id">SC / 01</span>
           </div>
-          <div class="seal" aria-hidden="true">
-            <span class="seal-ring seal-ring-outer"></span>
-            <span class="seal-ring seal-ring-inner"></span>
-            <span class="seal-core"><span></span><span></span><span></span></span>
+          <div class="visual-stage" aria-hidden="true">
+            <span class="stage-orbit stage-orbit-one"></span>
+            <span class="stage-orbit stage-orbit-two"></span>
+            <span class="stage-cross stage-cross-horizontal"></span>
+            <span class="stage-cross stage-cross-vertical"></span>
+            <span class="stage-core"><span>SC</span><i></i></span>
+            <span class="stage-chip stage-chip-mods">MODS</span>
+            <span class="stage-chip stage-chip-config">CONFIG</span>
+            <span class="stage-chip stage-chip-packs">PACKS</span>
+            <span class="stage-chip stage-chip-agents">INJECTIONS</span>
           </div>
-          <p class="teaser-title">Kein passender Hash.<br><span>Kein Nachladen.</span></p>
-          <p class="teaser-copy">Eine Datei kommt nur auf den Rechner, wenn ihr SHA-256 vorher feststeht und beim Prüfen übereinstimmt.</p>
-          <div class="teaser-foot"><span class="status-dot" aria-hidden="true"></span>Hash vor dem Laden geprüft</div>
+          <div class="visual-bottomline">
+            <span class="visual-indicator" aria-hidden="true"></span>
+            <span>Ein definierter Client-Zustand</span>
+          </div>
         </aside>
       </div>
     </div>
@@ -53,31 +60,31 @@
   <main class="container">
     <section class="section about-section" aria-labelledby="was-ist-das">
       <div class="section-heading">
-        <p class="eyebrow">Überblick</p>
-        <h2 id="was-ist-das">Was ist das?</h2>
+        <p class="eyebrow">Die Idee</p>
+        <h2 id="was-ist-das">Ein Client.<br><span>Ein klarer Zustand.</span></h2>
       </div>
-      <div class="about-copy">
-        <p>Secure Client Additions ist eine Erweiterung für den NoRisk Client. Sie macht aus einem normalen Client einen geprüften Client: Beim Start kontrolliert sie die installierten Dateien und hält den Client in einem festgelegten Zustand.</p>
-        <p>Mods, Resource Packs, Shader und Injections werden mit einer Allowlist verglichen. Was nicht erlaubt ist, wird entfernt. Was erlaubt ist, aber fehlt, wird nachgeladen — jedoch nur, wenn die Allowlist den SHA-256 nennt und der Hash passt.</p>
-      </div>
-      <div class="scope-panel">
-        <div class="scope-heading">
-          <span class="scope-icon" aria-hidden="true">+</span>
-          <span>Geprüfte Bereiche</span>
+      <div class="about-content">
+        <p class="about-lead">Secure Client Additions ist eine Erweiterung für den NoRisk Client. Sie macht aus einem normalen Client einen geprüften Client.</p>
+        <p>Beim Start werden Mods, Resource Packs, Shader und Injections mit einer öffentlichen Allowlist verglichen. Nicht erlaubte Dateien werden entfernt. Erlaubte fehlende Dateien werden nur dann nachgeladen, wenn ihre Identität vorher festgelegt wurde und die Prüfung passt.</p>
+        <div class="scope-panel">
+          <div class="scope-heading">
+            <span class="scope-icon" aria-hidden="true">+</span>
+            <span>Geprüfte Bereiche</span>
+          </div>
+          <ul class="scope-list">
+            <li>Mods</li>
+            <li>Resource Packs</li>
+            <li>Shader</li>
+            <li>Injections</li>
+          </ul>
         </div>
-        <ul class="scope-list">
-          <li>Mods</li>
-          <li>Resource Packs</li>
-          <li>Shader</li>
-          <li>Injections</li>
-        </ul>
       </div>
     </section>
 
     <section class="section features-section" aria-labelledby="was-macht-die-mod">
       <div class="section-heading section-heading-wide">
         <div>
-          <p class="eyebrow">Funktionen</p>
+          <p class="eyebrow">Im Client</p>
           <h2 id="was-macht-die-mod">Was macht die Mod?</h2>
         </div>
         <p class="section-intro">Kontrolle, Wiederherstellung und klare Rückmeldung — direkt im Client und beim Verbinden.</p>
@@ -99,7 +106,7 @@
         <li class="feature-card feature-card-emphasis">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
           <h3>Lädt nach</h3>
-          <p>Fehlende erlaubte Dateien — aber nur, wenn die Allowlist den SHA-256 nennt. Ohne Hash wird nichts geladen.</p>
+          <p>Fehlende erlaubte Dateien — aber nur, wenn die Allowlist ihren SHA-256 nennt. Ohne passenden Hash wird nichts geladen.</p>
           <p class="kicker">Jede nachgeladene Datei muss genau festgelegt sein.</p>
         </li>
         <li class="feature-card">
@@ -141,105 +148,34 @@
       </ul>
     </section>
 
-    <section class="section release-section" aria-labelledby="release-heading">
+    <section class="section setup-section" aria-labelledby="setup-heading">
       <div class="section-heading section-heading-wide">
         <div>
-          <p class="eyebrow">Aktuelle Release-Daten</p>
-          <h2 id="release-heading">Version &amp; Integrität</h2>
+          <p class="eyebrow">Loslegen</p>
+          <h2 id="setup-heading">Voraussetzungen &amp; Installation</h2>
         </div>
-        <p class="section-intro">Die Werte werden live aus dem Release und der Allowlist gelesen. Sie stehen nicht fest im Seitencode.</p>
+        <p class="section-intro">Die Mod ist für Minecraft 26.3 mit Fabric und dem NoRisk Client vorgesehen.</p>
       </div>
 
-      <div class="release-grid">
-        <article class="release-card">
-          <div class="card-label-row">
-            <p class="card-label">Release</p>
-            <span class="live-indicator"><span class="status-dot" aria-hidden="true"></span>Live-Daten</span>
-          </div>
-          <p class="release-version" id="fact-version">…</p>
-          <dl class="facts">
-            <div>
-              <dt>Dateiname</dt>
-              <dd><code id="fact-filename">…</code></dd>
-            </div>
-            <div>
-              <dt>Dateigröße</dt>
-              <dd id="fact-size">…</dd>
-            </div>
-          </dl>
-          <p class="data-status" id="data-status" aria-live="polite">Release-Daten werden geladen …</p>
-        </article>
-
-        <article class="hash-card">
-          <div class="card-label-row">
-            <p class="card-label">SHA-256</p>
-            <span class="hash-label">Datei-Integrität</span>
-          </div>
-          <code class="hash-value" id="fact-hash">…</code>
-          <button class="btn-copy" id="btn-copy-hash" type="button" disabled>
-            <span class="copy-icon" aria-hidden="true"></span>
-            SHA-256 kopieren
-          </button>
-          <p class="verification-status" id="allowlist-status" aria-live="polite"></p>
-          <div class="command-row">
-            <span>Selbst prüfen</span>
-            <code>sha256sum <span id="cmd-filename">…</span></code>
-          </div>
-        </article>
-      </div>
-
-      <p class="allowlist-note">Derzeit nennt die Allowlist nur für die Mod selbst einen SHA-256. Einträge ohne Hash werden nicht geladen — das ist Sicherheit, keine Auslassung.</p>
-
-      <div class="details-grid">
-        <article class="detail-card requirements-card">
-          <p class="card-label">Voraussetzungen</p>
+      <div class="setup-grid">
+        <article class="requirements-card">
+          <p class="card-label">Was du brauchst</p>
           <ul class="requirement-list">
-            <li><span>Minecraft</span><strong>26.3</strong></li>
-            <li><span>Fabric Loader</span><strong>≥ 0.20.1</strong></li>
-            <li><span>Java</span><strong>≥ 25</strong></li>
-            <li><span>Zusätzlich</span><strong>fabric-api</strong></li>
+            <li><span class="requirement-name">Minecraft</span><strong>26.3</strong></li>
+            <li><span class="requirement-name">Fabric Loader</span><strong>≥ 0.20.1</strong></li>
+            <li><span class="requirement-name">Java</span><strong>≥ 25</strong></li>
+            <li><span class="requirement-name">Zusätzlich</span><strong>fabric-api</strong></li>
           </ul>
         </article>
 
-        <article class="detail-card install-card">
-          <p class="card-label">Installation</p>
+        <article class="install-card">
+          <p class="card-label">In drei Schritten</p>
           <ol class="install-list">
-            <li><span class="install-index">01</span><span>Die JAR-Datei aus einer vertrauenswürdigen Quelle herunterladen.</span></li>
+            <li><span class="install-index">01</span><span>Die Mod-Datei aus einer vertrauenswürdigen Quelle beziehen.</span></li>
             <li><span class="install-index">02</span><span>In den <code>mods</code>-Ordner des NoRisk Clients legen.</span></li>
             <li><span class="install-index">03</span><span>Minecraft starten. Die Mod liest ihre Konfiguration selbst.</span></li>
           </ol>
         </article>
-      </div>
-    </section>
-
-    <section class="section faq-section" aria-labelledby="fragen">
-      <div class="section-heading section-heading-wide">
-        <div>
-          <p class="eyebrow">Kurz beantwortet</p>
-          <h2 id="fragen">Fragen, die Leute stellen</h2>
-        </div>
-      </div>
-      <div class="faq-grid">
-        <details class="faq-item">
-          <summary>Brauche ich den NoRisk Client?</summary>
-          <p>Ja. Die Mod ist eine Erweiterung für ihn und läuft nicht ohne ihn.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Was passiert mit meinen Mods?</summary>
-          <p>Sie werden geprüft. Was nicht erlaubt ist, wird entfernt.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Kann ich selbst eine Mod hinzufügen?</summary>
-          <p>Die Allowlist liegt im ModPack-Repository. Ein Pull Request dort genügt.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Warum wird eine Mod nicht geladen?</summary>
-          <p>Weil die Allowlist ihren SHA-256 nicht nennt.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Kann ich nachsehen, was erlaubt ist?</summary>
-          <p>Ja. Die Allowlist ist öffentlich einsehbar.</p>
-        </details>
       </div>
     </section>
   </main>
@@ -253,7 +189,5 @@
       <p>AGPL-3.0-only <span aria-hidden="true">·</span> Autor SampleCraft</p>
     </div>
   </footer>
-
-  <script src="app.js"></script>
 </body>
 </html>
