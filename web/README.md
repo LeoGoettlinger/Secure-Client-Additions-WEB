@@ -1,17 +1,14 @@
 # Website
 
-Die öffentliche Seite für Secure Client Additions. Statisch: HTML, CSS,
-JavaScript. Kein Framework, kein Build-Schritt, keine externen Abhängigkeiten.
+Die öffentliche Projektseite für Secure Client Additions. Rein statisch: HTML
+und CSS, ohne JavaScript, Framework, Build-Schritt oder externe Abhängigkeiten.
 
-Version, Dateiname, Größe und SHA-256 werden zur Laufzeit aus dem Release
-(`api.github.com/repos/LeoGoettlinger/Secure-Client/releases/latest`) und der
-Allowlist (`raw.githubusercontent.com/LeoGoettlinger/SC-ModPack/...`) gelesen.
-Nichts davon steht fest im Code.
+Es werden keine Release-Daten nachgeladen und keine externen Links angezeigt.
 
 ## Lokal entwickeln
 
-Die Seite nicht per Doppelklick über `file://` öffnen — der Browser blockiert
-dann das Nachladen der Daten. Stattdessen einen einfachen Server starten:
+Die Seite nicht per Doppelklick über `file://` öffnen. Einen einfachen lokalen
+Server starten:
 
 ```sh
 python3 -m http.server 8000 -d web
