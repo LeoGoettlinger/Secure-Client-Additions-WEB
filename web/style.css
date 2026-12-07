@@ -659,142 +659,233 @@ main {
   line-height: 1.5;
 }
 
-/* Privatnutzung / Kontakt */
+/* Verfügbarkeit und Kontakt */
 
 .private-section {
-  padding: 74px 0 92px;
+  padding: 76px 0 94px;
 }
 
 .private-banner {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 235px;
-  align-items: center;
-  gap: clamp(24px, 5vw, 70px);
+  isolation: isolate;
   overflow: hidden;
-  padding: clamp(28px, 5.5vw, 62px);
-  border: 1px solid rgba(115, 221, 186, 0.28);
+  border: 1px solid rgba(115, 221, 186, 0.32);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(ellipse at 86% 50%, rgba(115, 221, 186, 0.12), transparent 36%),
-    linear-gradient(125deg, var(--surface-raised), var(--surface) 65%);
-  box-shadow: var(--shadow), inset 0 1px rgba(255, 255, 255, 0.055);
+    radial-gradient(ellipse at 5% 12%, rgba(115, 221, 186, 0.12), transparent 34%),
+    linear-gradient(135deg, var(--surface-raised), var(--surface) 70%);
+  box-shadow: var(--shadow), inset 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .private-banner::before {
   position: absolute;
+  z-index: -1;
   inset: 0;
-  background-image: linear-gradient(rgba(169, 196, 207, 0.035) 1px, transparent 1px),
+  background-image:
+    linear-gradient(rgba(169, 196, 207, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(169, 196, 207, 0.035) 1px, transparent 1px);
-  background-size: 42px 42px;
+  background-size: 44px 44px;
   content: "";
-  mask-image: linear-gradient(90deg, transparent, black 72%);
+  mask-image: linear-gradient(90deg, black, transparent 76%);
   pointer-events: none;
 }
 
-.private-copy {
+.private-banner::after {
+  position: absolute;
+  z-index: -1;
+  top: -205px;
+  left: -145px;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(115, 221, 186, 0.08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 36px rgba(115, 221, 186, 0.025), 0 0 0 72px rgba(115, 221, 186, 0.018);
+  content: "";
+  pointer-events: none;
+}
+
+.availability-grid {
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.82fr);
+  align-items: center;
+  gap: clamp(30px, 5.5vw, 78px);
+  padding: clamp(32px, 5vw, 58px);
 }
 
-.private-copy h2 {
+.availability-copy {
+  min-width: 0;
+}
+
+.availability-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 19px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+}
+
+.availability-dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent-wash);
+  box-shadow: 0 0 14px rgba(115, 221, 186, 0.2);
+  transform: rotate(45deg);
+}
+
+.availability-copy h2 {
   margin: 0;
-  font-size: clamp(2.7rem, 6vw, 5rem);
-  font-weight: 680;
-  letter-spacing: -0.085em;
-  line-height: 0.98;
+  font-size: clamp(2.9rem, 6.2vw, 5.15rem);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  line-height: 0.93;
 }
 
-.private-copy h2 span {
+.availability-copy h2 span {
   display: block;
   color: var(--accent);
 }
 
-.private-copy > p:not(.eyebrow) {
-  max-width: 590px;
-  margin: 18px 0 0;
+.availability-description {
+  max-width: 470px;
+  margin: 21px 0 0;
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
-.private-copy .private-contact {
-  margin-top: 24px;
-  color: var(--text);
+.availability-contact {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(115, 221, 186, 0.11), transparent 52%),
+    color-mix(in srgb, var(--surface) 91%, transparent);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.16), inset 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.contact-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+
+.contact-icon {
+  position: relative;
+  display: inline-block;
+  width: 25px;
+  height: 19px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(115, 221, 186, 0.68);
+  border-radius: 5px;
+  background: var(--accent-wash);
+}
+
+.contact-icon::before,
+.contact-icon::after {
+  position: absolute;
+  top: 4px;
+  width: 10px;
+  height: 1px;
+  background: var(--accent);
+  content: "";
+}
+
+.contact-icon::before {
+  left: 3px;
+  transform: rotate(34deg);
+  transform-origin: left center;
+}
+
+.contact-icon::after {
+  right: 3px;
+  transform: rotate(-34deg);
+  transform-origin: right center;
+}
+
+.availability-contact h3 {
+  margin: 23px 0 7px;
+  font-size: 1.65rem;
+  font-weight: 660;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+
+.availability-contact > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+.contact-address {
+  display: grid;
+  gap: 7px;
+  margin-top: 21px;
+  padding: 13px 15px;
+  border: 1px solid rgba(115, 221, 186, 0.18);
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.13);
+}
+
+.contact-address-label {
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }
 
 .contact-email {
-  display: inline-block;
-  margin: 3px 2px;
-  padding: 2px 8px;
-  border: 1px solid rgba(115, 221, 186, 0.28);
-  border-radius: 7px;
-  background: var(--accent-wash);
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.88em;
+  font-size: clamp(0.78rem, 1.35vw, 0.94rem);
   font-weight: 650;
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
-.private-stamp {
+.availability-footer {
   position: relative;
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  width: 210px;
-  height: 210px;
-  border: 1px solid rgba(115, 221, 186, 0.27);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(115, 221, 186, 0.09), transparent 68%);
-  box-shadow: inset 0 0 40px rgba(115, 221, 186, 0.045), 0 0 55px rgba(115, 221, 186, 0.05);
-}
-
-.stamp-orbit {
-  position: absolute;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-}
-
-.stamp-orbit-outer {
-  inset: 13px;
-  border-style: dashed;
-  animation: orbit 52s linear infinite;
-}
-
-.stamp-orbit-inner {
-  inset: 31px;
-  border-color: rgba(115, 221, 186, 0.24);
-}
-
-.stamp-core {
-  display: grid;
-  place-items: center;
-  width: 73px;
-  height: 73px;
-  border: 1px solid rgba(115, 221, 186, 0.4);
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgba(115, 221, 186, 0.18), rgba(115, 221, 186, 0.035));
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: -0.1em;
-  transform: rotate(-8deg);
-}
-
-.stamp-caption {
-  position: absolute;
-  bottom: 28px;
-  padding: 4px 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px clamp(24px, 5vw, 58px);
+  border-top: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.11);
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.59rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+}
+
+.availability-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.availability-footer i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* Fuß */
@@ -895,23 +986,14 @@ main {
     padding: 55px 0 68px;
   }
 
-  .private-banner {
+  .availability-grid {
     grid-template-columns: 1fr;
-    min-height: 310px;
+    gap: 25px;
     padding: 32px;
   }
 
-  .private-stamp {
-    position: absolute;
-    top: -35px;
-    right: -34px;
-    width: 190px;
-    height: 190px;
-    opacity: 0.22;
-  }
-
-  .private-copy {
-    max-width: 640px;
+  .availability-contact {
+    max-width: 560px;
   }
 }
 
@@ -1038,54 +1120,45 @@ main {
     margin-bottom: 17px;
   }
 
-  .requirements-card,
-  .install-card {
-    padding: 20px;
-  }
-
   .private-section {
     padding: 45px 0 58px;
   }
 
   .private-banner {
-    min-height: 330px;
-    padding: 25px 20px;
     border-radius: 22px;
   }
 
-  .private-copy h2 {
-    font-size: clamp(2.2rem, 10.7vw, 3.1rem);
+  .availability-grid {
+    gap: 22px;
+    padding: 25px 20px;
   }
 
-  .private-copy > p:not(.eyebrow) {
-    font-size: 0.9rem;
+  .availability-copy h2 {
+    font-size: clamp(2.35rem, 10.7vw, 3.25rem);
   }
 
-  .private-copy .private-contact {
-    margin-top: 20px;
+  .availability-description {
+    font-size: 0.91rem;
+  }
+
+  .availability-contact {
+    padding: 21px 18px;
+  }
+
+  .availability-contact h3 {
+    margin-top: 19px;
+    font-size: 1.48rem;
   }
 
   .contact-email {
-    font-size: 0.78em;
+    font-size: 0.78rem;
   }
 
-  .private-stamp {
-    top: -25px;
-    right: -48px;
-    width: 165px;
-    height: 165px;
-  }
-
-  .stamp-core {
-    width: 60px;
-    height: 60px;
-    border-radius: 18px;
-    font-size: 1.15rem;
-  }
-
-  .stamp-caption {
-    bottom: 20px;
-    font-size: 0.53rem;
+  .availability-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 20px;
   }
 
   .footer-row {
