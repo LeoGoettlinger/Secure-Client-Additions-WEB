@@ -679,7 +679,7 @@ main {
 
 .private-banner::before {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   background-image:
     linear-gradient(rgba(169, 196, 207, 0.035) 1px, transparent 1px),
@@ -692,7 +692,7 @@ main {
 
 .private-banner::after {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   top: -205px;
   left: -145px;
   width: 440px;
@@ -764,23 +764,39 @@ main {
 .availability-contact {
   position: relative;
   overflow: hidden;
-  padding: 26px;
-  border: 1px solid var(--line-strong);
+  padding: 27px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: var(--radius-md);
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(115, 221, 186, 0.11), transparent 52%),
-    color-mix(in srgb, var(--surface) 91%, transparent);
-  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.16), inset 0 1px rgba(255, 255, 255, 0.055);
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.17), inset 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.availability-contact::after {
+  position: absolute;
+  z-index: 0;
+  top: -65px;
+  right: -65px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(0, 0, 0, 0.035), 0 0 0 44px rgba(0, 0, 0, 0.025);
+  content: "";
+  pointer-events: none;
 }
 
 .contact-card-head {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--muted);
+  color: var(--bg);
+  opacity: 0.78;
   font-family: var(--mono);
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: 0.11em;
 }
 
@@ -790,9 +806,9 @@ main {
   width: 25px;
   height: 19px;
   flex: 0 0 auto;
-  border: 1px solid rgba(115, 221, 186, 0.68);
+  border: 1px solid rgba(0, 0, 0, 0.35);
   border-radius: 5px;
-  background: var(--accent-wash);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .contact-icon::before,
@@ -801,7 +817,7 @@ main {
   top: 4px;
   width: 10px;
   height: 1px;
-  background: var(--accent);
+  background: var(--bg);
   content: "";
 }
 
@@ -818,75 +834,57 @@ main {
 }
 
 .availability-contact h3 {
+  position: relative;
+  z-index: 1;
   margin: 23px 0 7px;
+  color: var(--bg);
   font-size: 1.65rem;
-  font-weight: 660;
+  font-weight: 720;
   letter-spacing: -0.055em;
   line-height: 1.15;
 }
 
 .availability-contact > p {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
+  color: var(--bg);
+  opacity: 0.78;
+  font-size: 0.9rem;
   line-height: 1.62;
 }
 
 .contact-address {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 7px;
   margin-top: 21px;
   padding: 13px 15px;
-  border: 1px solid rgba(115, 221, 186, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 11px;
-  background: rgba(0, 0, 0, 0.13);
+  background: rgba(0, 0, 0, 0.11);
 }
 
 .contact-address-label {
-  color: var(--quiet);
+  color: var(--bg);
+  opacity: 0.68;
   font-family: var(--mono);
   font-size: 0.6rem;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
 .contact-email {
-  color: var(--accent);
+  color: var(--bg);
   font-family: var(--mono);
-  font-size: clamp(0.78rem, 1.35vw, 0.94rem);
-  font-weight: 650;
+  font-size: clamp(0.84rem, 1.4vw, 0.98rem);
+  font-weight: 750;
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
-.availability-footer {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 15px clamp(24px, 5vw, 58px);
-  border-top: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.11);
-  color: var(--muted);
-  font-size: 0.74rem;
-}
-
-.availability-footer span {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.availability-footer i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
 
 /* Fuß */
 
@@ -1151,14 +1149,7 @@ main {
   }
 
   .contact-email {
-    font-size: 0.78rem;
-  }
-
-  .availability-footer {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-    padding: 14px 20px;
+    font-size: 0.82rem;
   }
 
   .footer-row {
