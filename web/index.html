@@ -65,7 +65,7 @@
       </div>
       <div class="about-content">
         <p class="about-lead">Secure Client Additions ist eine Erweiterung für den NoRisk Client. Sie hilft Serverbetreibern, das Modpack ihrer Community zentral zu pflegen und kontrolliert zu aktualisieren.</p>
-        <p>Beim Start werden Mods, Resource Packs, Shader und Injections mit einer öffentlichen Allowlist verglichen. Nicht erlaubte Dateien werden entfernt, fehlende erlaubte Dateien nachgeladen. Findet die Mod eine Injection, die schon in der laufenden JVM hängt, wird das Spiel beendet — eine bereits geladene Datei zu löschen würde sie nicht mehr aus dem Prozess nehmen. So wird es einfacher, ein einheitliches Modpack durchzusetzen und unerlaubte Mods oder Cheats vom Server fernzuhalten.</p>
+        <p>Beim Start werden Mods, Resource Packs, Shader und Injections mit einer öffentlichen Allowlist verglichen. Nicht erlaubte Dateien werden gesperrt statt gelöscht; JAR-Dateien werden dafür in <code>&lt;name&gt;.jar.disabled</code> umbenannt. Fehlende erlaubte Dateien werden nachgeladen. Findet die Mod eine Injection, die schon in der laufenden JVM hängt, wird das Spiel beendet — ein bereits geladener Agent lässt sich nicht durch Umbenennen seiner Datei aus dem Prozess nehmen. So wird es einfacher, ein einheitliches Modpack durchzusetzen und unerlaubte Mods oder Cheats vom Server fernzuhalten.</p>
         <div class="scope-panel">
           <div class="scope-heading">
             <span class="scope-icon" aria-hidden="true">+</span>
@@ -99,9 +99,9 @@
         </li>
         <li class="feature-card">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
-          <h3>Entfernt</h3>
-          <p>Alles, was nicht erlaubt ist. Danach startet das Spiel neu.</p>
-          <p class="kicker">Unerlaubte Dateien bleiben nicht aktiv. Eine Datei, die gerade geladen ist, wird nach dem Beenden gelöscht.</p>
+          <h3>Sperrt</h3>
+          <p>Nicht erlaubte Dateien werden gesperrt statt gelöscht. JAR-Dateien werden in <code>&lt;name&gt;.jar.disabled</code> umbenannt.</p>
+          <p class="kicker">Die Dateien bleiben auf dem Rechner. Der Client lädt sie nicht als Mod.</p>
         </li>
         <li class="feature-card">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
