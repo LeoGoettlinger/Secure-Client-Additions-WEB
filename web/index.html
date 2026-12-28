@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0f14">
-  <meta name="description" content="Secure Client Additions hilft Serverbetreibern, Modpacks aktuell zu halten und unerlaubte Mods vom Server fernzuhalten.">
+  <meta name="description" content="Secure Client Additions hilft Serverbetreibern, Verstöße im Client zu erkennen und den Serverbeitritt bei Verstößen zu blockieren.">
   <title>Secure Client Additions — geprüfter NoRisk Client</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +23,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Eine Schutz- und Kontrollschicht</p>
           <h1>Dein Client.<br><span>Unter Kontrolle.</span></h1>
-          <p class="lead">Secure Client Additions hilft Serverbetreibern, ihr Modpack einfach aktuell zu halten und unerlaubte Mods sowie Cheats vom Server fernzuhalten.</p>
+          <p class="lead">Secure Client Additions hilft Serverbetreibern, ein Modpack festzulegen, Verstöße zu erkennen und unerlaubte Mods sowie Cheats vom Server fernzuhalten.</p>
           <ul class="badges" aria-label="Voraussetzungen und Lizenz">
             <li>Minecraft 26.3</li>
             <li>Fabric</li>
@@ -44,7 +44,7 @@
             <span class="stage-cross stage-cross-vertical"></span>
             <span class="stage-core"><span>SC</span><i></i></span>
             <span class="stage-chip stage-chip-mods">MODS</span>
-            <span class="stage-chip stage-chip-config">CONFIG</span>
+            <span class="stage-chip stage-chip-allowlist">ALLOWLIST</span>
             <span class="stage-chip stage-chip-packs">PACKS</span>
             <span class="stage-chip stage-chip-agents">INJECTIONS</span>
           </div>
@@ -64,8 +64,9 @@
         <h2 id="was-ist-das">Modpacks im Griff.<br><span>Clients im Soll.</span></h2>
       </div>
       <div class="about-content">
-        <p class="about-lead">Secure Client Additions ist eine Erweiterung für den NoRisk Client. Sie hilft Serverbetreibern, das Modpack ihrer Community zentral zu pflegen und kontrolliert zu aktualisieren.</p>
-        <p>Beim Start werden Mods, Resource Packs, Shader und Injections mit einer öffentlichen Allowlist verglichen. Nicht erlaubte Dateien werden gesperrt statt gelöscht; JAR-Dateien werden dafür in <code>&lt;name&gt;.jar.disabled</code> umbenannt. Fehlende erlaubte Dateien werden nachgeladen. Findet die Mod eine Injection, die schon in der laufenden JVM hängt, wird das Spiel beendet — ein bereits geladener Agent lässt sich nicht durch Umbenennen seiner Datei aus dem Prozess nehmen. So wird es einfacher, ein einheitliches Modpack durchzusetzen und unerlaubte Mods oder Cheats vom Server fernzuhalten.</p>
+        <p class="about-lead">Secure Client Additions ist eine Erweiterung für den NoRisk Client. Sie hilft Serverbetreibern, das Modpack ihrer Community zentral festzulegen und Verstöße zu erkennen.</p>
+        <p>Beim Start vergleicht die Mod Mods, Resource Packs, Shader und Injections mit einer öffentlichen Allowlist. Nicht erlaubte oder fehlende Dateien werden als Verstöße dem Spieler und dem Server gemeldet; dafür erscheint ein schließbarer Warnbildschirm. Die Dateien bleiben unverändert auf der Platte. Die Mod benennt, löscht oder sperrt nichts; unerlaubte Dateien entfernt der Spieler selbst.</p>
+        <p>Eine Injection wird wie jeder andere Verstoß gemeldet; das Spiel läuft weiter. Solange ein Verstoß vorliegt, blockiert der Server den Beitritt. Über „Erneut prüfen“ kann der Spieler die Prüfung erneut starten. Fehlende Dateien werden nur gemeldet, nicht nachgeladen. Die einzige Ausnahme ist das Selbst-Update: Dabei lädt die Mod ihre eigene JAR herunter und prüft deren SHA-256.</p>
         <div class="scope-panel">
           <div class="scope-heading">
             <span class="scope-icon" aria-hidden="true">+</span>
@@ -87,7 +88,7 @@
           <p class="eyebrow">Im Client</p>
           <h2 id="was-macht-die-mod">Was macht die Mod?</h2>
         </div>
-        <p class="section-intro">Kontrolle, Wiederherstellung und klare Rückmeldung — direkt im Client und beim Verbinden.</p>
+        <p class="section-intro">Prüfung, klare Rückmeldung und geregelter Serverbeitritt — direkt im Client und beim Verbinden.</p>
       </div>
 
       <ul class="feature-grid">
@@ -99,27 +100,27 @@
         </li>
         <li class="feature-card">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
-          <h3>Sperrt</h3>
-          <p>Nicht erlaubte Dateien werden gesperrt statt gelöscht. JAR-Dateien werden in <code>&lt;name&gt;.jar.disabled</code> umbenannt.</p>
-          <p class="kicker">Die Dateien bleiben auf dem Rechner. Der Client lädt sie nicht als Mod.</p>
+          <h3>Meldet Verstöße</h3>
+          <p>Beim Start erscheint ein schließbarer Warnbildschirm. Nicht erlaubte und fehlende Dateien werden dem Spieler und dem Server gemeldet.</p>
+          <p class="kicker">Die Dateien bleiben unverändert. Unerlaubte Dateien entfernt der Spieler selbst.</p>
         </li>
         <li class="feature-card">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
           <h3>Erkennt Injections</h3>
-          <p>Auch Java-Agents, die beim Start der JVM mitgegeben werden — auch wenn sie gar keine Mod sind. Das Spiel wird dann beendet.</p>
-          <p class="kicker">Der fremde Agent wird nicht gelöscht: er gehört dem Spieler, nicht dem Projekt.</p>
-        </li>
-        <li class="feature-card feature-card-emphasis">
-          <span class="feature-mark" aria-hidden="true"><span></span></span>
-          <h3>Lädt nach</h3>
-          <p>Fehlende erlaubte Dateien — aber nur, wenn die Allowlist ihren SHA-256 nennt. Ohne passenden Hash wird nichts geladen.</p>
-          <p class="kicker">Jede nachgeladene Datei muss genau festgelegt sein.</p>
+          <p>Java-Agents beim Start der JVM gelten als Verstoß, auch wenn sie keine Mod sind. Die Mod meldet sie; das Spiel läuft weiter.</p>
+          <p class="kicker">Der Server kickt Spieler mit Verstößen. Die Agent-Datei bleibt unverändert.</p>
         </li>
         <li class="feature-card">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
-          <h3>Erzwingt Config-Dateien</h3>
-          <p>Bestimmte Konfigurationsdateien kommen aus dem Repository und überschreiben lokale Änderungen.</p>
-          <p class="kicker">Die festgelegten Einstellungen bleiben wirksam.</p>
+          <h3>Blockiert den Beitritt</h3>
+          <p>Solange ein Verstoß vorliegt, blockiert der Server den Beitritt und kickt bereits verbundene Spieler mit Verstößen.</p>
+          <p class="kicker">Nach dem Beheben kann der Spieler „Erneut prüfen“ auswählen.</p>
+        </li>
+        <li class="feature-card feature-card-emphasis">
+          <span class="feature-mark" aria-hidden="true"><span></span></span>
+          <h3>Aktualisiert sich selbst</h3>
+          <p>Nur beim Selbst-Update lädt die Mod ihre eigene JAR herunter und prüft den SHA-256.</p>
+          <p class="kicker">Andere fehlende Dateien werden nicht nachgeladen.</p>
         </li>
         <li class="feature-card">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
@@ -136,7 +137,7 @@
         <li class="feature-card">
           <span class="feature-mark" aria-hidden="true"><span></span></span>
           <h3>Zeigt Sperren an</h3>
-          <p>Bei einer Sperre erscheint ein Bildschirm mit Grund und Dauer.</p>
+          <p>Bei einer Kontosperre des Servers erscheint ein Bildschirm mit Grund und Dauer.</p>
           <p class="kicker">Die Rückmeldung ist direkt und verständlich.</p>
         </li>
         <li class="feature-card">
