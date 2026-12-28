@@ -408,7 +408,7 @@ code {
   left: 13%;
 }
 
-.stage-chip-config {
+.stage-chip-allowlist {
   top: 81px;
   right: 8%;
 }
@@ -1078,7 +1078,7 @@ main {
     left: 4%;
   }
 
-  .stage-chip-config {
+  .stage-chip-allowlist {
     right: 2%;
   }
 
@@ -1229,7 +1229,7 @@ main {
     animation-delay: -1.3s;
   }
 
-  .stage-chip-config {
+  .stage-chip-allowlist {
     animation-delay: -3.1s;
   }
 
